@@ -237,8 +237,8 @@ install.packages("ggplot2", repos = "http://127.0.0.1:8080/cran")
 ```
 
 Notes: CRAN is a plain file tree (`PACKAGES` indexes + source/binary
-  tarballs) — R needs nothing else. Binary packages for your specific platform
-  are cached whenever they are requested once while online.
+tarballs) — R needs nothing else. Binary packages for your specific platform
+are cached whenever they are requested once while online.
 
 ## Perl / CPAN — `/cpan`
 
@@ -252,7 +252,7 @@ o conf commit
 ```
 
 Notes: the `02packages.details.txt.gz` index and `authors/id/...`
-  distributions are all path-based; a single passthrough route covers them.
+distributions are all path-based; a single passthrough route covers them.
 
 ## Dart / Flutter — `/pub`
 

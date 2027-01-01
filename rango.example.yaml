@@ -1,0 +1,84 @@
+# Rango configuration example.
+#
+# Copy to ./rango.yaml (project), ~/.config/rango/config.yaml (user),
+# or pass explicitly:  rango serve --config rango.example.yaml
+#
+# Every field is optional — the values below are the built-in defaults.
+
+server:
+  # Listen address. Use 0.0.0.0 to expose the mirror to your LAN.
+  host: 127.0.0.1
+  port: 8080
+  # Fixed public base URL baked into rewritten metadata. Set this when
+  # clients reach Rango under a stable address (e.g. a LAN mirror).
+  # Empty = derive from the request Host header.
+  public_url: ""
+
+cache:
+  # Cache root. Empty = ~/.cache/rango (XDG_CACHE_HOME respected).
+  dir: ""
+  # How long metadata (packuments, simple pages, …) is considered fresh.
+  # After the TTL Rango revalidates online and serves stale when offline.
+  metadata_ttl: 10m
+  # Safety cap for metadata documents (packuments can be large).
+  max_metadata_size_mb: 64
+
+upstream:
+  # Time allowed for upstream response headers (body streaming unbounded).
+  timeout: 30s
+  # Extra attempts for transient failures (network errors, 5xx).
+  retries: 2
+  # HTTP User-Agent sent to upstreams. Empty = "Rango/<version>".
+  user_agent: ""
+
+# Never contact upstreams; serve from the cache only.
+# Same as: rango serve --offline
+offline: false
+
+registries:
+  npm:
+    enabled: true
+    upstreams:
+      # Route IDs per registry; see `rango list`.
+      # Example: pull from a closer npm mirror instead of registry.npmjs.org
+      # default: https://registry.npmmirror.com
+      default: https://registry.npmjs.org
+  pypi:
+    enabled: true
+    upstreams:
+      # default: https://pypi.org
+      # simple:  https://pypi.org/simple
+      files: https://files.pythonhosted.org/packages
+  go:
+    upstreams:
+      default: https://proxy.golang.org
+  cargo:
+    upstreams:
+      # index: sparse index    dl: .crate archives
+      index: https://index.crates.io
+      dl: https://static.crates.io/crates
+  maven:
+    upstreams:
+      default: https://repo1.maven.org/maven2
+  gems:
+    upstreams:
+      default: https://rubygems.org
+  nuget:
+    upstreams:
+      default: https://api.nuget.org
+      # index points at the service index document:
+      index: https://api.nuget.org/v3/index.json
+      search: https://azuresearch-usnc.nuget.org
+      autocomplete: https://azuresearch-usnc.nuget.org
+  packagist:
+    upstreams:
+      default: https://repo.packagist.org
+  cran:
+    upstreams:
+      default: https://cloud.r-project.org
+  cpan:
+    upstreams:
+      default: https://www.cpan.org
+  pub:
+    upstreams:
+      default: https://pub.dev

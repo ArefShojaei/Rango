@@ -6,11 +6,10 @@
 *.dylib
 *.test
 *.out
-
-# Go build directories
-/bin/
-/dist/
-/build/
+rango
+bin/
+dist/
+build/
 
 # Go workspace file
 go.work
@@ -22,6 +21,10 @@ vendor/
 # Coverage reports
 coverage.out
 *.coverprofile
+
+# Rango local cache (never commit mirrored packages)
+.rango-cache/
+rango-cache/
 
 # IDEs and editors
 .vscode/

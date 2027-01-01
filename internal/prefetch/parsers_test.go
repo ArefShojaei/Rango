@@ -36,7 +36,8 @@ func TestParsePackageLockV3(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	want := [][2]string{{"lodash", "4.17.21"}, {"bar", "1.0.0"}}
+	// output is sorted by name, so it is deterministic
+	want := [][2]string{{"bar", "1.0.0"}, {"lodash", "4.17.21"}}
 	if !reflect.DeepEqual(got, want) {
 		t.Fatalf("got %v want %v", got, want)
 	}
@@ -54,11 +55,10 @@ func TestParsePackageLockV1(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(got) != 2 {
-		t.Fatalf("got %v", got)
-	}
-	if got[1][0] != "@babel/core" || got[1][1] != "7.24.0" {
-		t.Fatalf("scoped entry wrong: %v", got[1])
+	// output is sorted by name, so it is deterministic
+	want := [][2]string{{"@babel/core", "7.24.0"}, {"lodash", "4.17.21"}}
+	if !reflect.DeepEqual(got, want) {
+		t.Fatalf("got %v want %v", got, want)
 	}
 }
 

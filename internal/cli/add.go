@@ -62,8 +62,8 @@ Examples:
 			res, err := prefetch.Add(ctx, client, slug, spec)
 			if err != nil {
 				fmt.Printf("  fail  %s: %v\n", spec, err)
-			failed++
-			continue
+				failed++
+				continue
 			}
 			fmt.Printf("  ok    %s (%d requests cached)\n", spec, res.Requests)
 		}

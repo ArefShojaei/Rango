@@ -126,6 +126,7 @@ func parsePackageLock(data []byte) ([][2]string, error) {
 				out = append(out, pair)
 			}
 		}
+		sortPairs(out)
 		return out, nil
 	}
 	for name, dep := range lock.Dependencies {
@@ -138,7 +139,19 @@ func parsePackageLock(data []byte) ([][2]string, error) {
 			out = append(out, [2]string{name, dep.Version})
 		}
 	}
+	sortPairs(out)
 	return out, nil
+}
+
+// sortPairs makes parser output deterministic (Go map iteration order
+// is randomized, and tests/warming order should not be).
+func sortPairs(pairs [][2]string) {
+	sort.Slice(pairs, func(i, j int) bool {
+		if pairs[i][0] != pairs[j][0] {
+			return pairs[i][0] < pairs[j][0]
+		}
+		return pairs[i][1] < pairs[j][1]
+	})
 }
 
 var (
